@@ -93,7 +93,7 @@ OlivaDiceIndex/
 
 导航链接在 `src/components/Header.jsx` 的 `NAV_LINKS`（主页 / 下载 / 文档 / 插件 / 论坛 / 赞助 / GitHub；插件指向组合包详情页 `https://plugins.olivos.run/#/bundle/olivadice-standard`、论坛 `https://forum.olivos.run`、赞助 `https://afdian.com/a/OlivOS`；原功能特性等页面内位置标签已移除，主页标签用于返回主页）；首屏按钮与文案在 `src/components/Hero.jsx`。
 
-核心能力为按宣传画排版与样式用网页实现的**全屏交互式展示**（`Features.jsx` + `PosterScenes.jsx` + `posters.css`）：6 屏各占满一屏（`100svh`）、全宽铺满视口，随页面自然自由滚动（不做吸附）。六屏共用一块 `sticky` 的连续动态背景（`.features-backdrop`：缓慢漂移的极光、点阵、旋转的六边形与轨道环、上升粒子、随当前屏移动的光晕，以及随滚动产生的几何视差；背景高度与 `.features` 的负上边距使用 `100lvh`，避免移动端浏览器地址栏收起时底部露出背景空档），让背景成为贯穿整个区块的活画布，而不是每屏重复一张静态底图；面板本身透明，仅通过 `poster-visual` 的局部光晕与背景衔接。背景与排版配色支持明暗主题：`posters.css` 在 `.features-block` 定义浅色主题令牌（浅蓝白画布、深蓝字标与标语、蓝色点阵/几何/粒子、柔和蓝色投影），在 `html.dark .features-block` 覆盖为 Nord 深色宣传画配色（光晕、粒子、几何、贴纸、阴影均通过变量切换），切换明暗主题即时生效；场景内卡片在两种主题下保持一致的白底粗描边漫画风。六屏切换时，背景中的六边形、轨道环与光晕会随当前屏交互视觉所在的左右侧平滑移动（`FeaturesBackdrop` 的 `data-side` 与 `BACKDROP_MOODS` 位置，桌面端生效）。文案列与交互视觉列左右交替排布（第 1、3、5 屏文案在左、交互在右；第 2、4、6 屏交互在左、文案在右；≤960px 统一恢复为文案在上、交互在下）。文案列用 HTML/CSS 复刻宣传画排版（渐变字标 + 青色偏移阴影、两行标语 + 青色高亮下划线、功能说明段落（沿用原 `desc` 文案），数据在 `src/data/content.js` 的 `FEATURES`：`word` / `wordSize` / `slogan` / `desc`）；交互列为各功能点的可交互网页视觉：
+核心能力为按宣传画排版与样式用网页实现的**全屏交互式展示**（`Features.jsx` + `PosterScenes.jsx` + `posters.css`）：6 屏各占满一屏（`100svh`）、全宽铺满视口，随页面自然自由滚动（不做吸附）。六屏共用一块固定在视口中的连续动态背景（`.features-backdrop` 使用 `position: fixed` 与 `100lvh` 高度，由 `Features.jsx` 按特性区块与可视视口的交集动态设置 `clip-path: inset(...)` 做遮罩：进入 / 离开区块时只露出区块范围内的背景，区块内部滚动时背景保持固定不动而不会被上下顶走；背景包含缓慢漂移的极光、点阵、旋转的六边形与轨道环、上升粒子、随当前屏左右移动的光晕），让背景成为贯穿整个区块的活画布，而不是每屏重复一张静态底图；面板本身透明，仅通过 `poster-visual` 的局部光晕与背景衔接。背景与排版配色支持明暗主题：`posters.css` 在 `.features-block` 定义浅色主题令牌（浅蓝白画布、深蓝字标与标语、蓝色点阵/几何/粒子、柔和蓝色投影），在 `html.dark .features-block` 覆盖为 Nord 深色宣传画配色（光晕、粒子、几何、贴纸、阴影均通过变量切换），切换明暗主题即时生效；场景内卡片在两种主题下保持一致的白底粗描边漫画风。六屏切换时，背景中的六边形、轨道环与光晕会随当前屏交互视觉所在的左右侧平滑移动（`FeaturesBackdrop` 的 `data-side` 与 `BACKDROP_MOODS` 位置，桌面端生效）。文案列与交互视觉列左右交替排布（第 1、3、5 屏文案在左、交互在右；第 2、4、6 屏交互在左、文案在右；≤960px 统一恢复为文案在上、交互在下）。文案列用 HTML/CSS 复刻宣传画排版（渐变字标 + 青色偏移阴影、两行标语 + 青色高亮下划线、功能说明段落（沿用原 `desc` 文案），数据在 `src/data/content.js` 的 `FEATURES`：`word` / `wordSize` / `slogan` / `desc`）；交互列为各功能点的可交互网页视觉：
 
 1. **onedice 掷骰引擎**：点击骰子掷 `3d6+2`，骰面与贴纸同步更新；贴纸按 OlivaDice 实际输出格式显示 `3d6+2={4+2+6}(12)+2=14`。
 2. **人物卡系统**：点击位于「说服」栏左上角的 `+10` 徽章切换 `.st 说服+10` 修正；启用时贴纸为 `> .st 说服+10  60+10=70`，关闭时为 `> .st 说服 60`（60 ↔ 70）。
@@ -140,7 +140,7 @@ OlivaDiceIndex/
 ### 平板 / 触屏性能优化
 
 - 在 `@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px)` 下：噪点叠层由 `mix-blend-mode` 改为普通叠层，关闭页头 / 移动菜单的 `backdrop-filter`，关闭环境极光、核心能力背景及场景发光的大半径 `filter` 模糊（柔和渐变本身保留），停止核心能力背景与六边形 / 轨道的常驻动画并减少粒子层数量（16 → 6、22 → 8）；原有配色、构图、滚动视差与明暗主题保持不变。
-- 全局把 `body` 的固定点阵背景移到固定的 `body::before` 合成层（替代 `background-attachment: fixed`）；指令面板扫描线改为 `transform` 动画；核心能力 `--fb-scroll` 只写入 `.features-backdrop`，避免滚动时六屏内容参与样式重算；聊天演示改用 `ResizeObserver` 同步高度（不再逐帧读取 `scrollHeight`），并在卡片滚出视口时暂停打字循环；首屏尺寸轮询缩短为 2.5 秒（仍由 `ResizeObserver` / 字体就绪 / `load` 事件兜底）。
+- 全局把 `body` 的固定点阵背景移到固定的 `body::before` 合成层（替代 `background-attachment: fixed`）；指令面板扫描线改为 `transform` 动画；核心能力背景固定在视口中并通过 `clip-path` 遮罩裁切到区块可视范围，不再随滚动产生 sticky / 视差位移与相应样式重算；聊天演示改用 `ResizeObserver` 同步高度（不再逐帧读取 `scrollHeight`），并在卡片滚出视口时暂停打字循环；首屏尺寸轮询缩短为 2.5 秒（仍由 `ResizeObserver` / 字体就绪 / `load` 事件兜底）。
 
 ### 交互动效模块索引
 

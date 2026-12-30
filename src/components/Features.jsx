@@ -154,19 +154,42 @@ export default function Features() {
     return () => observer.disconnect();
   }, []);
 
-  // 让共享背景随滚动产生缓慢视差，滚动时背景与内容真正一起"流动"
+  // 背景固定在视口中，仅使用 clip-path 按特性区块与可视视口的交集做遮罩，
+  // 避免随滚动被上下顶走（进入 / 离开区块时表现为平滑揭幕与遮挡）
   useEffect(() => {
     const block = blockRef.current;
     const backdrop = backdropRef.current;
     if (!block || !backdrop) return undefined;
     let frame = 0;
+    let lastTop = NaN;
+    let lastBottom = NaN;
+    let lastVisible = null;
     const update = () => {
       frame = 0;
       const rect = block.getBoundingClientRect();
-      const total = rect.height - window.innerHeight;
-      const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      // 只更新背景层自身的 CSS 变量，避免滚动时让六屏内容全部参与样式重算
-      backdrop.style.setProperty("--fb-scroll", progress.toFixed(4));
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const height = backdrop.clientHeight || vh;
+      const visibleTop = Math.max(0, rect.top);
+      const visibleBottom = Math.min(vh, rect.bottom);
+      const visible = rect.bottom > 0 && rect.top < vh && visibleBottom > visibleTop;
+      if (!visible) {
+        if (lastVisible !== false) {
+          backdrop.style.visibility = "hidden";
+          lastVisible = false;
+        }
+        return;
+      }
+      if (lastVisible !== true) {
+        backdrop.style.visibility = "visible";
+        lastVisible = true;
+      }
+      const top = Math.min(height, visibleTop);
+      const bottom = Math.max(0, height - Math.min(height, visibleBottom));
+      if (top !== lastTop || bottom !== lastBottom) {
+        backdrop.style.clipPath = `inset(${top.toFixed(2)}px 0px ${bottom.toFixed(2)}px 0px)`;
+        lastTop = top;
+        lastBottom = bottom;
+      }
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -174,10 +197,16 @@ export default function Features() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onScroll);
+    }
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener("resize", onScroll);
+      }
     };
   }, []);
 

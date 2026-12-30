@@ -56,6 +56,7 @@
   --poster-code-fg: #bfe5f7;
 
   position: relative;
+  isolation: isolate;
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-top: 34px;
@@ -112,23 +113,23 @@ section.features-block { scroll-margin-top: 0; }
   position: relative;
   z-index: 1;
   display: block;
-  /* 背景高度与负上边距按最大视口高度计算：移动端地址栏收起/展开时
-     背景始终覆盖整个可视区域，同时不改变面板布局高度 */
-  margin-top: -100vh;
-  margin-top: -100lvh;
 }
 
-/* ---- 连续动态背景：整块核心能力共用一层 sticky 画布，随滚动持续存在 ---- */
+/* ---- 连续动态背景：固定在视口中的一层画布，仅按特性区块可视范围做遮罩 ---- */
 
 .features-backdrop {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 0;
   height: 100vh;
   height: 100lvh;
   overflow: hidden;
   pointer-events: none;
   background: var(--fb-canvas);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
 }
 .fb-aurora {
   position: absolute;
@@ -170,8 +171,8 @@ section.features-block { scroll-margin-top: 0; }
   position: absolute;
   left: 68%;
   top: 50%;
+  transform: translate(-50%, -50%);
   aspect-ratio: 1 / 1.1547;
-  translate: calc(var(--fb-scroll, 0) * 190px) calc(var(--fb-scroll, 0) * -130px);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   transition: left 1.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -191,15 +192,11 @@ section.features-block { scroll-margin-top: 0; }
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
-@media (max-width: 960px) {
-  .fb-hex { translate: calc(var(--fb-scroll, 0) * 90px) calc(var(--fb-scroll, 0) * -110px); }
-  .fb-ring { translate: calc(var(--fb-scroll, 0) * 110px) calc(var(--fb-scroll, 0) * -120px); }
-}
 .fb-ring {
   position: absolute;
   left: 66%;
   top: 50%;
-  translate: calc(var(--fb-scroll, 0) * 240px) calc(var(--fb-scroll, 0) * -150px);
+  transform: translate(-50%, -50%);
   border: 2px solid var(--fb-ring);
   border-radius: 50%;
   transition: left 1.3s cubic-bezier(0.22, 1, 0.36, 1);
