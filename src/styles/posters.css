@@ -1432,11 +1432,16 @@ section.features-block { scroll-margin-top: 0; }
   }
   .ch-tag { padding: 4px 10px; font-size: 11px; }
   .ch-tag + .ch-tag { margin-left: 0; }
-  .lg-body { height: 232px; }
+  .lg-body { height: 250px; }
+  .lg-code { font-size: 9px; line-height: 1.45; }
   .lg-row { font-size: 10.5px; line-height: 1.45; }
   .lg-player small { display: none; }
   .cu-badge { left: -14px; top: -10px; }
   .md-info { min-height: 76px; border-radius: 6px; }
+}
+
+@media (max-width: 380px) {
+  .lg-code { font-size: 8.25px; line-height: 1.42; }
 }
 
 /* 平板 / 触屏设备的性能优化：渐变已足够柔和，关闭高成本的大半径模糊与极光 /
