@@ -27,6 +27,7 @@ OlivaDiceIndex/
 ├─ config/mirrors.json      # GitHub 下载加速代理站与测速目标定义（与 OlivOS 插件市场 / OlivOSIndex 同源）
 ├─ scripts/generate-seo.mjs # postbuild 生成 sitemap.xml / robots.txt
 ├─ scripts/update-releases.mjs # 拉取 OlivaDiceCore Releases 写入 src/data/releases.json
+├─ .github/workflows/deploy.yml # CI：构建、上传 dist artifact 并发布 GitHub Pages 备用站（无 CNAME）
 ├─ public/                  # 原样拷贝到 dist 的静态资源：favicon.png、logo.png、robots.txt、
 │                           # screenshots/（核心能力宣传画静态成图 feature-1.png … feature-6.png，页面使用网页交互版）
 ├─ src/
@@ -66,6 +67,13 @@ OlivaDiceIndex/
 - `dist/logo.png`
 - `dist/robots.txt`
 - `dist/sitemap.xml`
+
+### GitHub Pages 备用站（CI 自动发布，不设置 CNAME）
+
+`.github/workflows/deploy.yml` 会在 `main` 分支 push 或手动触发（`workflow_dispatch`）时：用 Node.js 22 执行 `npm ci` / `npm run build`，上传构建产物 artifact `olivadice-index-dist`（30 天，供自有服务器手动下载部署），再通过 `actions/configure-pages`、`actions/upload-pages-artifact`、`actions/deploy-pages` 发布到 GitHub Pages；仓库与 `public/` 均**不设置 CNAME**，备用站使用 GitHub Pages 默认地址（`https://<owner>.github.io/OlivaDiceIndex/`），符合「GitHub Pages 只是备份入口」的定位（参考 OlivOSIndex 的部署方式）。
+- 页面使用 `base: "./"` 相对资源路径，子路径托管可直接打开；hash 路由（`#/`、`#/download`）不依赖服务端 rewrite。
+- 站点的 `SITE_URL` 默认仍为 `https://dice.trpgwiki.com`，因此备用站构建出的 canonical、OG、JSON-LD、sitemap 仍指向主域名，不会与主站形成重复收录。
+- 仓库 Settings → Pages 的 Source 需选择 **GitHub Actions**；`workflow_dispatch` 可用于手动重跑发布。
 
 页面 canonical、`og:url`、`og:image`、`twitter:image`、JSON-LD（`WebSite` / `Organization` / `SoftwareApplication`）与 `sitemap.xml` / `robots.txt` 构建时统一输出为 `https://dice.trpgwiki.com/` 主域名绝对地址（可用 `SITE_URL` 覆盖，运行时 `initSeo` 的相对地址兜底也固定指向主域名）；`sitemap.xml` 附带 6 张宣传画与 Logo 的图片站点地图，`robots.txt` 声明 `Host` 与 `Sitemap`；OG/Twitter 分享图使用 `screenshots/feature-1.png`（1600×900）；`#root` 内保留更新后的静态 SEO 兜底正文（核心能力、下载、相关资源与指令示例）。页面自身资源仍使用相对路径，部署不依赖域名。推荐启用 gzip/brotli 压缩。
 
