@@ -112,8 +112,10 @@ section.features-block { scroll-margin-top: 0; }
   position: relative;
   z-index: 1;
   display: block;
+  /* 背景高度与负上边距按最大视口高度计算：移动端地址栏收起/展开时
+     背景始终覆盖整个可视区域，同时不改变面板布局高度 */
   margin-top: -100vh;
-  margin-top: -100svh;
+  margin-top: -100lvh;
 }
 
 /* ---- 连续动态背景：整块核心能力共用一层 sticky 画布，随滚动持续存在 ---- */
@@ -123,7 +125,7 @@ section.features-block { scroll-margin-top: 0; }
   top: 0;
   z-index: 0;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   overflow: hidden;
   pointer-events: none;
   background: var(--fb-canvas);
