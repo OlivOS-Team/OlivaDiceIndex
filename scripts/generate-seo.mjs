@@ -52,18 +52,35 @@ const robotsLines = ["User-agent: *", "Allow: /"];
 if (validSiteUrl) {
   const loc = `${siteUrl}/`;
   const today = new Date().toISOString().slice(0, 10);
+  const images = [
+    "screenshots/feature-1.png",
+    "screenshots/feature-2.png",
+    "screenshots/feature-3.png",
+    "screenshots/feature-4.png",
+    "screenshots/feature-5.png",
+    "screenshots/feature-6.png",
+    "logo.png",
+  ];
+  const imageXml = images
+    .map(
+      (path) =>
+        `    <image:image>\n      <image:loc>${escapeXml(`${siteUrl}/${path}`)}</image:loc>\n    </image:image>`
+    )
+    .join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${escapeXml(loc)}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+${imageXml}
   </url>
 </urlset>
 `;
   writeFileSync(`${DIST}/sitemap.xml`, sitemap, "utf8");
-  robotsLines.push("", `Sitemap: ${siteUrl}/sitemap.xml`);
+  robotsLines.push("", `Host: ${siteUrl}`, `Sitemap: ${siteUrl}/sitemap.xml`);
   console.log(`seo: sitemap.xml -> ${loc}`);
 } else {
   console.log("seo: SITE_URL 为空，跳过 sitemap.xml");

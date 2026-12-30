@@ -25,7 +25,7 @@ const BUILTIN_SNAPSHOT = validateSnapshot(builtinSnapshotRaw) || {
 };
 
 const PAGE_TITLES = {
-  home: "OlivaDice 青果核心 · 跑团掷骰机器人",
+  home: "OlivaDice 青果核心 · 跑团掷骰机器人官网",
   download: "下载 · OlivaDice 青果核心",
   notfound: "页面未找到 · OlivaDice",
 };

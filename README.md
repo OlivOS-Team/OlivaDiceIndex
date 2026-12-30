@@ -67,7 +67,7 @@ OlivaDiceIndex/
 - `dist/robots.txt`
 - `dist/sitemap.xml`
 
-页面 canonical、`og:url`、`og:image` 构建时输出为 `https://dice.trpgwiki.com/` 绝对地址（可用 `SITE_URL` 覆盖）；页面自身资源使用相对路径，部署不依赖域名。推荐启用 gzip/brotli 压缩。
+页面 canonical、`og:url`、`og:image`、`twitter:image`、JSON-LD（`WebSite` / `Organization` / `SoftwareApplication`）与 `sitemap.xml` / `robots.txt` 构建时统一输出为 `https://dice.trpgwiki.com/` 主域名绝对地址（可用 `SITE_URL` 覆盖，运行时 `initSeo` 的相对地址兜底也固定指向主域名）；`sitemap.xml` 附带 6 张宣传画与 Logo 的图片站点地图，`robots.txt` 声明 `Host` 与 `Sitemap`；OG/Twitter 分享图使用 `screenshots/feature-1.png`（1600×900）；`#root` 内保留更新后的静态 SEO 兜底正文（核心能力、下载、相关资源与指令示例）。页面自身资源仍使用相对路径，部署不依赖域名。推荐启用 gzip/brotli 压缩。
 
 ## 常见维护任务
 
