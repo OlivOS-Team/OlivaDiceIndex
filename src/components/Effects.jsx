@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * 全局特效层：
@@ -50,7 +50,7 @@ export function AmbientBackground() {
 }
 
 export function ScrollProgress() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef(null);
   const frameRef = useRef(0);
 
   useEffect(() => {
@@ -59,7 +59,8 @@ export function ScrollProgress() {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       const value = max > 0 ? window.scrollY / max : 0;
-      setProgress(Math.min(1, Math.max(0, value)));
+      const bar = barRef.current;
+      if (bar) bar.style.width = `${Math.min(1, Math.max(0, value)) * 100}%`;
     };
     const onScroll = () => {
       if (!frameRef.current) frameRef.current = window.requestAnimationFrame(update);
@@ -74,7 +75,7 @@ export function ScrollProgress() {
     };
   }, []);
 
-  return <div className="progress-bar" style={{ width: `${progress * 100}%` }} aria-hidden="true" />;
+  return <div ref={barRef} className="progress-bar" aria-hidden="true" />;
 }
 
 export function CursorGlow() {
@@ -203,6 +204,7 @@ export function PageScrollbar() {
     };
     const onResize = () => schedule();
     const onPointerMove = (event) => {
+      if (event.pointerType === "touch") return;
       const isNear = window.innerWidth - event.clientX <= 96;
       if (isNear !== near) {
         near = isNear;

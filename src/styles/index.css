@@ -174,9 +174,6 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
-  background-image: var(--bg-image);
-  background-size: var(--bg-size);
-  background-attachment: fixed;
   color: var(--text-on-bg);
   font-family: var(--font-ui);
   line-height: 1.6;
@@ -184,6 +181,17 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.35s, color 0.35s;
+}
+
+/* 固定的点阵背景改为独立合成层，避免 background-attachment: fixed 在滚动时反复重绘 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
 }
 
 /* 细颗粒噪点叠层，与 OlivOS 主页一致的纸感 */
@@ -779,7 +787,7 @@ html.dark .ambient-aurora { opacity: 0.65; }
   background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.4) 40%, transparent 70%);
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 20px rgba(155, 221, 250, 0.6);
   animation: particleFloat linear infinite;
-  will-change: transform, opacity;
+  will-change: transform;
 }
 .ambient-particle.tint-blue {
   background: radial-gradient(circle, #9bddfa 0%, rgba(155, 221, 250, 0.4) 40%, transparent 70%);
@@ -1088,6 +1096,31 @@ html.is-dragging .page-scrollbar-thumb::before {
   .quick-links { gap: 8px; }
   .quick-link { flex: 1 1 calc(50% - 8px); min-width: 0; padding: 10px 12px; font-size: 14px; }
   .card-grid { grid-template-columns: 1fr; }
+}
+
+/* 平板 / 触屏设备的性能优化：保留渐变本身与整体配色，关闭高成本的全屏混合、
+   backdrop-filter 与大半径模糊，并减少固定粒子层数量 */
+@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px) {
+  body::after {
+    mix-blend-mode: normal;
+    opacity: 0.06;
+  }
+  html.dark body::after {
+    mix-blend-mode: normal;
+    opacity: 0.04;
+  }
+  .site-header,
+  .site-nav {
+    backdrop-filter: none;
+  }
+  .ambient-aurora {
+    filter: none;
+    animation: none;
+    will-change: auto;
+  }
+  .ambient-particles .ambient-particle:nth-child(n + 7) {
+    display: none;
+  }
 }
 
 @media (prefers-contrast: more) {

@@ -41,9 +41,45 @@ export function startChatDemo({ inner, body, card, script, reduceMotion = false 
   let currentAC = null;
   let startTimer = 0;
   let lastKey = "";
+  let resizeObserver = null;
+  let intersectionObserver = null;
+  let lastText = "";
+  let inView = true;
+  const visibleWaiters = [];
 
   function syncHeight() {
     body.style.height = `${inner.scrollHeight}px`;
+  }
+
+  function waitUntilVisible() {
+    if (disposed || inView) return Promise.resolve();
+    return new Promise((resolve) => visibleWaiters.push(resolve));
+  }
+
+  // 用 ResizeObserver 代替逐帧读取 scrollHeight，避免打字阶段每帧强制同步布局
+  if (typeof ResizeObserver === "function") {
+    resizeObserver = new ResizeObserver(() => syncHeight());
+    resizeObserver.observe(inner);
+  }
+
+  // 首屏滚出视口后暂停打字循环，避免在后台持续占用主线程与布局
+  if (!reduceMotion && typeof IntersectionObserver === "function") {
+    intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        const nextVisible = entry.isIntersecting;
+        if (nextVisible === inView) return;
+        inView = nextVisible;
+        if (!inView) {
+          if (currentAC) currentAC.abort();
+        } else {
+          visibleWaiters.splice(0).forEach((resolve) => resolve());
+        }
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(card);
   }
 
   function sleep(ms, signal) {
@@ -81,6 +117,7 @@ export function startChatDemo({ inner, body, card, script, reduceMotion = false 
 
       const start = performance.now();
       let eIdx = 0;
+      lastText = el.textContent || "";
 
       function tick(now) {
         if (signal.aborted || disposed) {
@@ -90,8 +127,11 @@ export function startChatDemo({ inner, body, card, script, reduceMotion = false 
         const elapsed = now - start;
         while (eIdx < events.length - 1 && events[eIdx + 1].at <= elapsed) eIdx++;
         const ev = events[eIdx];
-        el.textContent = text.slice(0, ev.committed) + ev.flash;
-        syncHeight();
+        const nextText = text.slice(0, ev.committed) + ev.flash;
+        if (nextText !== lastText) {
+          lastText = nextText;
+          el.textContent = nextText;
+        }
         if (eIdx >= events.length - 1 && elapsed >= events[events.length - 1].at) {
           resolve();
           return;
@@ -162,6 +202,8 @@ export function startChatDemo({ inner, body, card, script, reduceMotion = false 
 
   async function loop() {
     while (!disposed) {
+      await waitUntilVisible();
+      if (disposed) break;
       currentAC = new AbortController();
       const signal = currentAC.signal;
       const picked = pickPair();
@@ -237,6 +279,9 @@ export function startChatDemo({ inner, body, card, script, reduceMotion = false 
     disposed = true;
     window.clearTimeout(startTimer);
     if (currentAC) currentAC.abort();
+    if (resizeObserver) resizeObserver.disconnect();
+    if (intersectionObserver) intersectionObserver.disconnect();
+    visibleWaiters.splice(0).forEach((resolve) => resolve());
     card.removeEventListener("click", onCardClick);
     card.removeEventListener("keydown", onCardKeydown);
   };

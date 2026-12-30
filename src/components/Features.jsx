@@ -30,11 +30,12 @@ const BACKDROP_PARTICLES = Array.from({ length: 22 }, (_, index) => {
   };
 });
 
-function FeaturesBackdrop({ active }) {
+function FeaturesBackdrop({ active, backdropRef }) {
   const mood = BACKDROP_MOODS[active] || BACKDROP_MOODS[0];
   const side = active % 2 === 1 ? "left" : "right";
   return (
     <div
+      ref={backdropRef}
       className="features-backdrop"
       data-side={side}
       aria-hidden="true"
@@ -130,6 +131,7 @@ function FeaturePanel({ feature, index }) {
 
 export default function Features() {
   const blockRef = useRef(null);
+  const backdropRef = useRef(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -155,14 +157,16 @@ export default function Features() {
   // 让共享背景随滚动产生缓慢视差，滚动时背景与内容真正一起"流动"
   useEffect(() => {
     const block = blockRef.current;
-    if (!block) return undefined;
+    const backdrop = backdropRef.current;
+    if (!block || !backdrop) return undefined;
     let frame = 0;
     const update = () => {
       frame = 0;
       const rect = block.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      block.style.setProperty("--fb-scroll", progress.toFixed(4));
+      // 只更新背景层自身的 CSS 变量，避免滚动时让六屏内容全部参与样式重算
+      backdrop.style.setProperty("--fb-scroll", progress.toFixed(4));
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -179,7 +183,7 @@ export default function Features() {
 
   return (
     <section id="features" className="features-block" aria-label="核心能力" ref={blockRef}>
-      <FeaturesBackdrop active={active} />
+      <FeaturesBackdrop active={active} backdropRef={backdropRef} />
       <div className="features">
         {FEATURES.map((feature, index) => (
           <FeaturePanel key={feature.id} feature={feature} index={index} />

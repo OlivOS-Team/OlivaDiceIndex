@@ -564,8 +564,8 @@ html.dark .cmd::after {
   background: linear-gradient(180deg, transparent, rgba(155, 221, 250, 0.1), transparent);
 }
 @keyframes scan {
-  0% { top: -40%; }
-  100% { top: 140%; }
+  0% { transform: translateY(0); }
+  100% { transform: translateY(450%); }
 }
 .cmd:hover {
   transform: translateY(-4px);
@@ -826,6 +826,16 @@ html.dark .try-card::after {
   .hero-card::before { display: none; }
   .try-card:hover,
   .cmd:hover { transform: none; }
+}
+
+/* 平板 / 触屏设备的性能优化：关闭高成本的大半径模糊与常驻发光动画 */
+@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px) {
+  .die-3d::before {
+    filter: none;
+  }
+  .try-card::before {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

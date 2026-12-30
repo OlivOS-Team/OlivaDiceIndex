@@ -1440,6 +1440,40 @@ section.features-block { scroll-margin-top: 0; }
   .md-info { min-height: 76px; border-radius: 6px; }
 }
 
+/* 平板 / 触屏设备的性能优化：渐变已足够柔和，关闭高成本的大半径模糊与常驻背景
+   动画，保留原有配色、构图与滚动视差，并减少粒子层数量 */
+@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px) {
+  .fb-aurora,
+  .fb-beam,
+  .fb-glow--a,
+  .fb-glow--b,
+  .poster-visual::before,
+  .od-glow {
+    filter: none;
+  }
+  .fb-aurora {
+    will-change: auto;
+  }
+  .fb-aurora,
+  .fb-beam,
+  .fb-glow,
+  .fb-hex,
+  .fb-ring,
+  .fb-spark {
+    animation: none;
+  }
+  .fb-particles .fb-particle:nth-child(n + 9) {
+    display: none;
+  }
+  .fb-spark {
+    filter: none;
+  }
+  .aw-hub,
+  .md-hub {
+    filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .od-die.is-rolling,
   .fb-aurora,

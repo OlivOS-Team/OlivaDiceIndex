@@ -137,6 +137,11 @@ OlivaDiceIndex/
 
 所有动画均支持 `prefers-reduced-motion: reduce` 降级；移动端（≤800px）导航折叠为菜单按钮，3D 骰子在 ≤900px 隐藏；首屏在所有分辨率下都锁定为一屏高度并按视口缩放适配。
 
+### 平板 / 触屏性能优化
+
+- 在 `@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px)` 下：噪点叠层由 `mix-blend-mode` 改为普通叠层，关闭页头 / 移动菜单的 `backdrop-filter`，关闭环境极光、核心能力背景及场景发光的大半径 `filter` 模糊（柔和渐变本身保留），停止核心能力背景与六边形 / 轨道的常驻动画并减少粒子层数量（16 → 6、22 → 8）；原有配色、构图、滚动视差与明暗主题保持不变。
+- 全局把 `body` 的固定点阵背景移到固定的 `body::before` 合成层（替代 `background-attachment: fixed`）；指令面板扫描线改为 `transform` 动画；核心能力 `--fb-scroll` 只写入 `.features-backdrop`，避免滚动时六屏内容参与样式重算；聊天演示改用 `ResizeObserver` 同步高度（不再逐帧读取 `scrollHeight`），并在卡片滚出视口时暂停打字循环；首屏尺寸轮询缩短为 2.5 秒（仍由 `ResizeObserver` / 字体就绪 / `load` 事件兜底）。
+
 ### 交互动效模块索引
 
 - 主题切换：`src/components/Header.jsx` + `src/lib/theme.js`；

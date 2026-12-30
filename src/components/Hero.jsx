@@ -129,7 +129,7 @@ export default function Hero({ snapshot, platform, proxyContext }) {
     const raf = window.requestAnimationFrame(fit);
     const lateTimer = window.setTimeout(fit, 300);
     const pollTimer = window.setInterval(fit, 200);
-    const stopPollTimer = window.setTimeout(() => window.clearInterval(pollTimer), 15000);
+    const stopPollTimer = window.setTimeout(() => window.clearInterval(pollTimer), 2500);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
     if (observer) {
       observer.observe(screen);
