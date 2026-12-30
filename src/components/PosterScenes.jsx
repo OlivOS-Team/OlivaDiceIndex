@@ -567,7 +567,10 @@ export function ModularScene() {
           </>
         )}
       </p>
-      <PosterSticker left="> 按需加载" />
+      <PosterSticker
+        left="认识 OlivaDice 组合包 →"
+        href="https://plugins.olivos.run/#/bundle/olivadice-standard"
+      />
     </div>
   );
 }
