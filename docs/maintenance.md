@@ -92,7 +92,7 @@ OlivaDiceIndex/
 
 > 注：指令示例有两份数据（终端展示 `COMMAND_ROWS` 与 Hero 打字演示 `CHAT_SCRIPT`），修改示例时请同步。在线试用入口目前仍为 `http://chat.olivos.run/?OlivaDice`（2026-12-16 验证时该域名 HTTPS 握手不可用，HTTP 正常）；待服务端启用 TLS 后请将 `src/data/content.js`、`src/components/Hero.jsx`、`src/components/TrySection.jsx` 里的试用链接统一改为 `https://chat.olivos.run/?OlivaDice`。
 
-导航链接在 `src/components/Header.jsx` 的 `NAV_LINKS`（主页 / 下载 / 文档 / GitHub；原功能特性等页面内位置标签已移除，主页标签用于返回主页）；首屏按钮与文案在 `src/components/Hero.jsx`。
+导航链接在 `src/components/Header.jsx` 的 `NAV_LINKS`（主页 / 下载 / 文档 / 插件 / 论坛 / 赞助 / GitHub；插件指向组合包详情页 `https://plugins.olivos.run/#/bundle/olivadice-standard`、论坛 `https://forum.olivos.run`、赞助 `https://afdian.com/a/OlivOS`；原功能特性等页面内位置标签已移除，主页标签用于返回主页）；首屏按钮与文案在 `src/components/Hero.jsx`。
 
 核心能力为按宣传画排版与样式用网页实现的**全屏交互式展示**（`Features.jsx` + `PosterScenes.jsx` + `posters.css`）：6 屏各占满一屏（`100svh`）、全宽铺满视口，随页面自然自由滚动（不做吸附）。六屏共用一块 `sticky` 的连续动态背景（`.features-backdrop`：缓慢漂移的极光、点阵、旋转的六边形与轨道环、上升粒子、随当前屏移动的光晕，以及随滚动产生的几何视差），让背景成为贯穿整个区块的活画布，而不是每屏重复一张静态底图；面板本身透明，仅通过 `poster-visual` 的局部光晕与背景衔接。背景与排版配色支持明暗主题：`posters.css` 在 `.features-block` 定义浅色主题令牌（浅蓝白画布、深蓝字标与标语、蓝色点阵/几何/粒子、柔和蓝色投影），在 `html.dark .features-block` 覆盖为 Nord 深色宣传画配色（光晕、粒子、几何、贴纸、阴影均通过变量切换），切换明暗主题即时生效；场景内卡片在两种主题下保持一致的白底粗描边漫画风。六屏切换时，背景中的六边形、轨道环与光晕会随当前屏交互视觉所在的左右侧平滑移动（`FeaturesBackdrop` 的 `data-side` 与 `BACKDROP_MOODS` 位置，桌面端生效）。文案列与交互视觉列左右交替排布（第 1、3、5 屏文案在左、交互在右；第 2、4、6 屏交互在左、文案在右；≤960px 统一恢复为文案在上、交互在下）。文案列用 HTML/CSS 复刻宣传画排版（渐变字标 + 青色偏移阴影、两行标语 + 青色高亮下划线、功能说明段落（沿用原 `desc` 文案），数据在 `src/data/content.js` 的 `FEATURES`：`word` / `wordSize` / `slogan` / `desc`）；交互列为各功能点的可交互网页视觉：
 
