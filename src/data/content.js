@@ -40,19 +40,19 @@ export const FEATURES = [
   },
   {
     id: "feature-3",
-    word: "LOGGER",
-    wordSize: 140,
-    title: "Log 记录与回放",
-    desc: "自动记录跑团日志，支持导出与回放，不遗漏任何一次精彩的判定瞬间。",
-    slogan: ["每一场冒险，", [["都", false], ["值得回放", true]]],
-  },
-  {
-    id: "feature-4",
     word: "CUSTOM",
     wordSize: 140,
     title: "高可定制性",
     desc: "支持自定义回复、牌堆、规则集，通过设置面板即可打造属于你的专属骰子。",
     slogan: ["你的骰子，", [["你来定义", true]]],
+  },
+  {
+    id: "feature-4",
+    word: "LOGGER",
+    wordSize: 140,
+    title: "Log 记录与回放",
+    desc: "自动记录跑团日志，支持导出与回放，不遗漏任何一次精彩的判定瞬间。",
+    slogan: ["每一场冒险，", [["都", false], ["值得回放", true]]],
   },
   {
     id: "feature-5",

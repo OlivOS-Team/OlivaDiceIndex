@@ -188,7 +188,7 @@ export function CharacterScene() {
 }
 
 /* =====================================================================
-   3. Log 记录：按 logrender.dice.center（青果跑团记录着色器）设计的日志染色预览
+   4. Log 记录：按 logrender.dice.center（青果跑团记录着色器）设计的日志染色预览
    ===================================================================== */
 
 const LOG_PLAYERS = [
@@ -309,7 +309,7 @@ export function ReplayScene() {
 }
 
 /* =====================================================================
-   4. 高可定制性：可切换开关与规则模板的设置面板
+   3. 高可定制性：可切换开关与规则模板的设置面板
    ===================================================================== */
 
 const CUSTOM_TOGGLES = [
@@ -578,8 +578,8 @@ export function ModularScene() {
 export const SCENES = {
   "feature-1": OneDiceScene,
   "feature-2": CharacterScene,
-  "feature-3": ReplayScene,
-  "feature-4": CustomScene,
+  "feature-3": CustomScene,
+  "feature-4": ReplayScene,
   "feature-5": AnywhereScene,
   "feature-6": ModularScene,
 };
