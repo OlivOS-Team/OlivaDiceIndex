@@ -31,8 +31,29 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      - name: Build (self-hosted · https://dice.trpgwiki.com)
+        env:
+          SITE_URL: https://dice.trpgwiki.com
         run: npm run build
+
+      # 自建服务器部署包：构建时固定主域名 https://dice.trpgwiki.com，
+      # 打包为可直接下载的 zip（含 sha256），用于部署到主站服务器
+      - name: Package self-hosted site
+        run: |
+          cd dist
+          zip -qr ../olivadice-index-selfhosted.zip .
+          cd ..
+          sha256sum olivadice-index-selfhosted.zip > olivadice-index-selfhosted.zip.sha256
+
+      - name: Upload self-hosted site archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: olivadice-index-selfhosted
+          path: |
+            olivadice-index-selfhosted.zip
+            olivadice-index-selfhosted.zip.sha256
+          if-no-files-found: error
+          retention-days: 90
 
       # 供自有服务器手动部署下载（GitHub Pages 只是备份入口）
       - name: Upload dist artifact

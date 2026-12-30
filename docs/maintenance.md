@@ -62,7 +62,11 @@ OlivaDiceIndex/
 
 ### GitHub Pages 备用站（CI 自动发布，不设置 CNAME）
 
-`.github/workflows/deploy.yml` 会在 `main` 分支 push 或手动触发（`workflow_dispatch`）时：用 Node.js 22 执行 `npm ci` / `npm run build`，上传构建产物 artifact `olivadice-index-dist`（30 天，供自有服务器手动下载部署），再通过 `actions/configure-pages`、`actions/upload-pages-artifact`、`actions/deploy-pages` 发布到 GitHub Pages；仓库与 `public/` 均**不设置 CNAME**，备用站使用 GitHub Pages 默认地址（`https://<owner>.github.io/OlivaDiceIndex/`），符合「GitHub Pages 只是备份入口」的定位（参考 OlivOSIndex 的部署方式）。
+`.github/workflows/deploy.yml` 会在 `main` 分支 push 或手动触发（`workflow_dispatch`）时：用 Node.js 22 执行 `npm ci`，以 `SITE_URL=https://dice.trpgwiki.com` 执行 `npm run build`；构建产物会同时：
+
+- **自建服务器部署包**：打包为 `olivadice-index-selfhosted.zip`（含 `olivadice-index-selfhosted.zip.sha256`），作为 workflow artifact `olivadice-index-selfhosted` 上传（保留 90 天），可在 Actions 运行记录页直接单独下载，解压到主站服务器 Web 根目录即可用于 `https://dice.trpgwiki.com`（构建时 canonical/OG/JSON-LD/sitemap 固定指向主域名）；
+- 同时上传未压缩的 `dist/` 目录 artifact `olivadice-index-dist`（保留 30 天）；
+- 再通过 `actions/configure-pages`、`actions/upload-pages-artifact`、`actions/deploy-pages` 发布到 GitHub Pages 备用站；仓库与 `public/` 均**不设置 CNAME**，备用站使用 GitHub Pages 默认地址（`https://<owner>.github.io/OlivaDiceIndex/`），符合「GitHub Pages 只是备份入口」的定位（参考 OlivOSIndex 的部署方式）。
 - 页面使用 `base: "./"` 相对资源路径，子路径托管可直接打开；hash 路由（`#/`、`#/download`）不依赖服务端 rewrite。
 - 站点的 `SITE_URL` 默认仍为 `https://dice.trpgwiki.com`，因此备用站构建出的 canonical、OG、JSON-LD、sitemap 仍指向主域名，不会与主站形成重复收录。
 - 仓库 Settings → Pages 的 Source 需选择 **GitHub Actions**；`workflow_dispatch` 可用于手动重跑发布。
