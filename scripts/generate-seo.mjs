@@ -52,15 +52,7 @@ const robotsLines = ["User-agent: *", "Allow: /"];
 if (validSiteUrl) {
   const loc = `${siteUrl}/`;
   const today = new Date().toISOString().slice(0, 10);
-  const images = [
-    "screenshots/feature-1.png",
-    "screenshots/feature-2.png",
-    "screenshots/feature-3.png",
-    "screenshots/feature-4.png",
-    "screenshots/feature-5.png",
-    "screenshots/feature-6.png",
-    "logo.png",
-  ];
+  const images = ["logo.png"];
   const imageXml = images
     .map(
       (path) =>

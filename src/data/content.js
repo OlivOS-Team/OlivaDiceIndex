@@ -20,7 +20,6 @@ export const QUICK_LINKS = [
 /**
  * 核心能力：按宣传画排版与样式构建的全屏交互式展示。
  * word / slogan / desc 驱动网页内复刻的左侧排版；具体右侧交互视觉在 components/PosterScenes.jsx。
- * public/screenshots/feature-1..6.png 为对应的静态宣传画成图（保留作静态视觉资产/参考）。
  */
 export const FEATURES = [
   {

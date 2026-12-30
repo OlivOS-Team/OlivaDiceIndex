@@ -18,8 +18,7 @@ OlivaDiceIndex/
 ├─ scripts/generate-seo.mjs # postbuild 生成 sitemap.xml / robots.txt
 ├─ scripts/update-releases.mjs # 拉取 OlivaDiceCore Releases 写入 src/data/releases.json
 ├─ .github/workflows/deploy.yml # CI：构建、上传 dist artifact 并发布 GitHub Pages 备用站（无 CNAME）
-├─ public/                  # 原样拷贝到 dist 的静态资源：favicon.png、logo.png、robots.txt、
-│                           # screenshots/（核心能力宣传画静态成图 feature-1.png … feature-6.png，页面使用网页交互版）
+├─ public/                  # 原样拷贝到 dist 的静态资源：favicon.png、logo.png、robots.txt
 ├─ src/
 │  ├─ main.jsx / App.jsx    # 入口与页面装配
 │  ├─ assets/logo.png       # 页头 Logo（Vite 打包 import）
@@ -71,7 +70,7 @@ OlivaDiceIndex/
 - 站点的 `SITE_URL` 默认仍为 `https://dice.trpgwiki.com`，因此备用站构建出的 canonical、OG、JSON-LD、sitemap 仍指向主域名，不会与主站形成重复收录。
 - 仓库 Settings → Pages 的 Source 需选择 **GitHub Actions**；`workflow_dispatch` 可用于手动重跑发布。
 
-页面 canonical、`og:url`、`og:image`、`twitter:image`、JSON-LD（`WebSite` / `Organization` / `SoftwareApplication`）与 `sitemap.xml` / `robots.txt` 构建时统一输出为 `https://dice.trpgwiki.com/` 主域名绝对地址（可用 `SITE_URL` 覆盖，运行时 `initSeo` 的相对地址兜底也固定指向主域名）；`sitemap.xml` 附带 6 张宣传画与 Logo 的图片站点地图，`robots.txt` 声明 `Host` 与 `Sitemap`；OG/Twitter 分享图使用 `screenshots/feature-1.png`（1600×900）；`#root` 内保留更新后的静态 SEO 兜底正文（核心能力、下载、相关资源与指令示例）。页面自身资源仍使用相对路径，部署不依赖域名。推荐启用 gzip/brotli 压缩。
+页面 canonical、`og:url`、`og:image`、`twitter:image`、JSON-LD（`WebSite` / `Organization` / `SoftwareApplication`）与 `sitemap.xml` / `robots.txt` 构建时统一输出为 `https://dice.trpgwiki.com/` 主域名绝对地址（可用 `SITE_URL` 覆盖，运行时 `initSeo` 的相对地址兜底也固定指向主域名）；`sitemap.xml` 附带 Logo 的图片站点地图，`robots.txt` 声明 `Host` 与 `Sitemap`；OG/Twitter 分享图与 JSON-LD 图片使用 `logo.png`（512×512）；`#root` 内保留更新后的静态 SEO 兜底正文（核心能力、下载、相关资源与指令示例）。页面自身资源仍使用相对路径，部署不依赖域名。推荐启用 gzip/brotli 压缩。
 
 ## 常见维护任务
 
@@ -103,7 +102,7 @@ OlivaDiceIndex/
 5. **多平台适配**：中心节点使用 OlivOS logo（`src/assets/olivos-logo.png`），右下角贴纸「认识 OlivOS 框架 →」为新标签页链接（`https://olivos.run/`），平台节点使用各平台官方 App 图标（QQ 企鹅、Discord、Telegram 纸飞机、KOOK、微信、钉钉，品牌色圆角方块），悬停 / 点击节点高亮对应连线与中心标签。
 6. **模块化架构**：未选择模块时信息条默认展示 OlivaDiceCore 的主要功能（OneDice 掷骰、人物卡引擎、配置符号表、用户记录引擎、子模块挂载点）；悬停 / 点击模块卡片高亮连线，并在信息条显示对应模块说明。
 
-`public/screenshots/feature-1.png … feature-6.png` 保留为同款宣传画的静态成图资产（当前页面不再直接展示）；修改交互场景中的指令 / 模板须参照 OlivaDice 实际源码（`msgCustom.py`、`pcCardData.py`、`OlivaDiceLogger` 等）。
+修改交互场景中的指令 / 模板须参照 OlivaDice 实际源码（`msgCustom.py`、`pcCardData.py`、`OlivaDiceLogger` 等）。
 
 ### 下载设计（参考 OlivOS 主页）
 
