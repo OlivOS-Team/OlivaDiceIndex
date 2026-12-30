@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T11:21:24.338Z",
+  "products": {
+    "olivadice": {
+      "repo": "OlivOS-Team/OlivaDiceCore",
+      "channels": {
+        "stable": {
+          "tag": "3.5.38",
+          "name": "3.5.38",
+          "version": "3.5.38",
+          "published_at": "2026-12-29T11:09:12Z",
+          "html_url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/tag/3.5.38",
+          "prerelease": false,
+          "assets": [
+            {
+              "name": "OlivaDice-3.5.38-OlivOS-Linux-1.1.0.zip",
+              "size": 69620013,
+              "url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDice-3.5.38-OlivOS-Linux-1.1.0.zip",
+              "sha256": "db697c671fce40c90d7ce63df98b89556cbd39c534e1894b12079a4125a35b4a"
+            },
+            {
+              "name": "OlivaDice-3.5.38-OlivOS-Win-1.1.0.zip",
+              "size": 52212067,
+              "url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDice-3.5.38-OlivOS-Win-1.1.0.zip",
+              "sha256": "84ac3bb8a0fe1fffe97790ebf5bc4ef18f1ce739b186e03433903a1c065c14fc"
+            },
+            {
+              "name": "OlivaDice-OlivOS-Linux.zip",
+              "size": 69620013,
+              "url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDice-OlivOS-Linux.zip",
+              "sha256": "db697c671fce40c90d7ce63df98b89556cbd39c534e1894b12079a4125a35b4a"
+            },
+            {
+              "name": "OlivaDice-OlivOS-Win.zip",
+              "size": 52212067,
+              "url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDice-OlivOS-Win.zip",
+              "sha256": "84ac3bb8a0fe1fffe97790ebf5bc4ef18f1ce739b186e03433903a1c065c14fc"
+            },
+            {
+              "name": "OlivaDiceCore.opk",
+              "size": 312923,
+              "url": "https://github.com/OlivOS-Team/OlivaDiceCore/releases/download/3.5.38/OlivaDiceCore.opk",
+              "sha256": "91d723528300474c34df0b33f65fe0d7d356336143d6a54bcd2b64041f7130e5"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

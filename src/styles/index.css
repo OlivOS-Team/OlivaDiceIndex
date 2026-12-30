@@ -1,0 +1,1116 @@
+/* =====================================================================
+   OlivaDice 青果核心 主页样式
+   - 设计令牌与组件基线与 OlivOS 主页（olivos.run）同源：品牌蓝点阵画布、
+     0px 直角面板、白色偏移光晕、Nord 暗色令牌
+   - 首页区块：hero-screen / 骰子 / 聊天演示 / 各内容区块见 home.css
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #00a0ea;
+  --bg-image: radial-gradient(#ffffff12 1px, transparent 1px);
+  --bg-size: 22px 22px;
+  --panel: #fff;
+  --panel-soft: #f4fbff;
+  --panel-tint: #eaf9ff;
+  --text: #006c98;
+  --text-on-bg: #fff;
+  --muted: #306980;
+  --muted-on-bg: #ffffffc7;
+  --line: #d4eef9;
+  --accent: #00a0ea;
+  --accent-hover: #18a9ef;
+  --brand: #006c98;
+  --control-bg: #eaf9ff;
+  --control-bg-hover: #d9f2ff;
+  --control-bg-active: #cef;
+  --control-border: #4f8299;
+  --control-text: #006c98;
+  --control-placeholder: #006c988c;
+  --hover: #eaf9ff;
+  --selected-bg: #00a0ea;
+  --selected-text: #fff;
+  --danger: #b02a42;
+  --danger-bg: #fde7ea;
+  --danger-border: #f0b7c0;
+  --success: #0f7b5a;
+  --success-bg: #e6f6ef;
+  --warning: #a66f00;
+  --warning-bg: #fff4d6;
+  --warning-border: #efd58a;
+  --on-accent: #fff;
+  --button-glow: 4px 4px 12px #ffffff9e, 9px 9px 22px #ffffff52;
+  --button-glow-hover: 5px 5px 14px #ffffffb3, 11px 11px 24px #ffffff5c;
+  --button-glow-active: 2px 2px 8px #ffffff8c, 5px 5px 14px #ffffff4d;
+  --shadow-small: 8px 8px 22px -2px #ffffffc7, 20px 20px 40px -8px #ffffff73;
+  --shadow-dialog: 0 18px 44px #003b5540;
+  --radius: 0px;
+  --container: 1120px;
+  --container-pad: 20px;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-display: "Bahnschrift", "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, "Microsoft YaHei UI", monospace;
+  --panel-border: transparent;
+  --header-h: 63px;
+  --header-bg: #00a0eaf0;
+  --header-border: #ffffff73;
+  --header-text: #fff;
+  --header-divider: #fff6;
+  --header-nav-hover-bg: #18a9ef;
+  --header-nav-hover-text: #fff;
+  --header-active-bg: #fff;
+  --header-active-text: #006c98;
+  --toggle-bg: #ffffff1f;
+  --toggle-border: #ffffff38;
+  --brand-mark-bg: #fff;
+  --brand-mark-text: #006c98;
+  --brand-mark-border: #fff;
+  --brand-mark-shadow: 4px 4px 0 #006c9859;
+  --on-bg-strong: #fff;
+  --on-bg-divider: #ffffff8c;
+  --footer-border: #ffffff80;
+  --footer-shadow: 0 -8px 24px #ffffff59;
+  --spinner-track: #ffffff73;
+  --spinner-head: #fff;
+  --card-hover-shadow: 0 18px 40px #0089c947, 0 0 36px #22d3ff38;
+  --header-scrolled-shadow: 0 4px 24px #0089c940, 0 1px 0 #ffffff26 inset;
+  --logo-hover-glow: 0 0 20px #ffffffb3;
+  --hero-glow: #00a0ea29;
+  --border-spin-color: #fffffff2;
+  --page-scrollbar-thumb: #ffffffad;
+  --page-scrollbar-thumb-hover: #fff;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #242933;
+  --bg-image: radial-gradient(#ffffff0a 1px, transparent 1px);
+  --panel: #3b4252;
+  --panel-soft: #2e3440;
+  --panel-tint: #434c5e;
+  --panel-border: #4c566a;
+  --text: #eceff4;
+  --text-on-bg: #eceff4;
+  --muted: #aeb8c8;
+  --muted-on-bg: #aeb8c8;
+  --line: #4c566a;
+  --accent: #88c0d0;
+  --accent-hover: #9fd3e0;
+  --brand: #a9d6e3;
+  --control-bg: #3b4252;
+  --control-bg-hover: #434c5e;
+  --control-bg-active: #4c566a;
+  --control-border: #4c566a;
+  --control-text: #eceff4;
+  --control-placeholder: #eceff473;
+  --hover: #434c5e;
+  --selected-bg: #88c0d0;
+  --selected-text: #2e3440;
+  --on-accent: #2e3440;
+  --danger: #e8a3aa;
+  --danger-bg: #bf616a29;
+  --danger-border: #6f3b44;
+  --success: #a3be8c;
+  --success-bg: #a3be8c24;
+  --warning: #ebcb8b;
+  --warning-bg: #ebcb8b24;
+  --warning-border: #8e7546;
+  --button-glow: 4px 4px 12px #00000073, 9px 9px 22px #0000004d;
+  --button-glow-hover: 5px 5px 14px #00000080, 11px 11px 24px #00000059;
+  --button-glow-active: 2px 2px 8px #0006, 5px 5px 14px #00000047;
+  --shadow-small: 8px 8px 22px -2px #00000080, 20px 20px 40px -8px #00000059;
+  --shadow-dialog: 0 18px 44px #0000008c;
+  --header-bg: #242933f0;
+  --header-border: #4c566a;
+  --header-text: #eceff4;
+  --header-divider: #4c566a;
+  --header-nav-hover-bg: #434c5e;
+  --header-nav-hover-text: #a9d6e3;
+  --header-active-bg: #88c0d0;
+  --header-active-text: #2e3440;
+  --toggle-bg: #ffffff14;
+  --toggle-border: #4c566a;
+  --brand-mark-bg: #2e3440;
+  --brand-mark-text: #a9d6e3;
+  --brand-mark-border: #d8dee9;
+  --brand-mark-shadow: 4px 4px 0 #00000059;
+  --on-bg-strong: #eceff4;
+  --on-bg-divider: #4c566a;
+  --footer-border: #4c566a;
+  --footer-shadow: 0 -8px 24px #0000004d;
+  --spinner-track: #4c566a;
+  --spinner-head: #88c0d0;
+  --card-hover-shadow: 0 18px 40px #0000008c, 0 0 40px #22d3ff29;
+  --header-scrolled-shadow: 0 8px 22px #00000073;
+  --logo-hover-glow: 0 0 20px #22d3ff8c;
+  --hero-glow: #4dc2f533;
+  --border-spin-color: #9bddfae6;
+  --page-scrollbar-thumb: #88c0d099;
+  --page-scrollbar-thumb-hover: #88c0d0;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { display: none; }
+html::-webkit-scrollbar { width: 0; height: 0; }
+:not(html):not(body)::-webkit-scrollbar { width: 6px; height: 6px; }
+:not(html):not(body)::-webkit-scrollbar-track { background: transparent; }
+:not(html):not(body)::-webkit-scrollbar-thumb { background: var(--line); border-radius: 0; }
+:not(html):not(body)::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  background-attachment: fixed;
+  color: var(--text-on-bg);
+  font-family: var(--font-ui);
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s, color 0.35s;
+}
+
+/* 细颗粒噪点叠层，与 OlivOS 主页一致的纸感 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+html.dark body::after {
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+}
+
+::selection {
+  background: var(--selected-bg);
+  color: var(--selected-text);
+}
+
+#root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img { max-width: 100%; }
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+header :focus-visible,
+footer :focus-visible {
+  outline-color: #fff;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  outline: none;
+}
+
+section[id] { scroll-margin-top: 76px; }
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: -9999px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--panel);
+  color: var(--brand);
+  border: 2px solid var(--accent);
+}
+.skip-link:focus { left: 12px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+/* =====================================================================
+   头部（与 OlivOS 主页一致：半透明顶栏 + 点阵 + 分隔线导航）
+   ===================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--header-bg);
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--header-border);
+  transition: box-shadow 0.3s, background-color 0.35s;
+}
+.site-header.is-scrolled { box-shadow: var(--header-scrolled-shadow); }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--header-text);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.brand:hover {
+  color: var(--header-text);
+  text-decoration: none;
+}
+.brand-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  background: var(--brand-mark-bg);
+  border: 1px solid var(--brand-mark-border);
+  border-radius: 0;
+  box-shadow: var(--brand-mark-shadow);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+}
+.brand:hover .brand-logo {
+  transform: rotate(360deg) scale(1.1);
+  box-shadow: var(--logo-hover-glow), var(--brand-mark-shadow);
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.theme-toggle,
+.menu-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+  background: var(--toggle-bg);
+  border: 1px solid var(--toggle-border);
+  border-radius: 0;
+  color: var(--header-text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.theme-toggle:hover:not(:disabled),
+.menu-toggle:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+}
+.theme-toggle:active:not(:disabled),
+.menu-toggle:active:not(:disabled) { transform: scale(0.96); }
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-toggle svg {
+  position: absolute;
+  transition: opacity 0.35s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle .icon-moon { opacity: 0; transform: rotate(-120deg) scale(0.6); }
+html.dark .theme-toggle .icon-sun { opacity: 0; transform: rotate(120deg) scale(0.6); }
+html.dark .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.menu-toggle { display: none; }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.site-nav a {
+  position: relative;
+  display: block;
+  padding: 7px 14px;
+  border-left: 1px solid var(--header-divider);
+  border-radius: 0;
+  color: var(--header-text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.25s, color 0.25s, text-shadow 0.25s;
+}
+.site-nav a:first-child { border-left: 0; }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  opacity: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #9bddfa, #fff, #9bddfa, transparent);
+  box-shadow: 0 0 8px rgba(155, 221, 250, 0.9);
+  transition: width 0.3s, opacity 0.3s;
+}
+.site-nav a:hover::after {
+  opacity: 1;
+  width: 72%;
+}
+.site-nav a:hover {
+  background: var(--header-nav-hover-bg);
+  color: var(--header-nav-hover-text);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+}
+.site-nav a.is-active {
+  background: var(--header-active-bg);
+  color: var(--header-active-text);
+  font-weight: 700;
+}
+.site-nav a.is-active:hover {
+  background: var(--header-active-bg);
+  color: var(--header-active-text);
+  text-shadow: none;
+}
+.site-nav a.is-active::after { display: none; }
+
+/* =====================================================================
+   通用按钮 / 区块标题
+   ===================================================================== */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--control-bg);
+  color: var(--control-text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: var(--button-glow);
+  transition: background 0.25s, box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--control-border);
+  background: var(--control-bg-hover);
+  text-decoration: none;
+  box-shadow: var(--button-glow-hover);
+  transform: translateY(-2px);
+}
+.btn:active:not(:disabled) {
+  background: var(--control-bg-active);
+  transform: translate(2px, 2px);
+  box-shadow: var(--button-glow-active);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  box-shadow: var(--button-glow);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+.btn-primary:active:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translate(1px, 1px);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  z-index: 0;
+  width: 60%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover::after { left: 130%; }
+.btn-lg {
+  padding: 11px 20px;
+  font-size: 15px;
+}
+
+/* 插件市场 / OlivOS 主页同款小按钮（更多 / 次要外链） */
+.section-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--toggle-border);
+  border-radius: var(--radius);
+  background: var(--toggle-bg);
+  color: var(--header-text);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.section-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: var(--header-text);
+  transform: scale(1.06);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+}
+.section-button:active { transform: scale(0.96); }
+.section-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.section {
+  margin-top: 30px;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-heading { min-width: 0; }
+.section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--on-bg-strong);
+  letter-spacing: 0.01em;
+}
+.section-desc {
+  margin: 4px 0 0;
+  color: var(--muted-on-bg);
+  font-size: 13px;
+}
+
+/* =====================================================================
+   快捷链接（居中一排按钮，OlivOS 主页同款）
+   ===================================================================== */
+
+.quick-links-section { margin-top: 30px; }
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.quick-link { min-width: 132px; }
+
+/* =====================================================================
+   卡片网格（plugin-card / 链接卡片，OlivOS 主页同款）
+   ===================================================================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.plugin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  color: var(--text);
+  box-shadow: var(--shadow-small);
+  transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.plugin-card:hover {
+  background: var(--panel-soft);
+  box-shadow: var(--card-hover-shadow);
+  transform: translateY(-4px);
+  text-decoration: none;
+}
+.plugin-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent 0%,
+    #ffffff26 10%,
+    var(--border-spin-color) 25%,
+    #ffffff26 40%,
+    transparent 60%,
+    #22d3ff8c 75%,
+    transparent 90%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: cardBorderSpin 4s linear infinite;
+  animation-play-state: paused;
+}
+.plugin-card:hover::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-title {
+  margin: 0;
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.card-meta {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+.card-summary {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.link-card-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--control-bg);
+  border: 1px solid var(--line);
+  color: var(--brand);
+}
+
+/* =====================================================================
+   页脚（白底面板，OlivOS 主页同款）
+   ===================================================================== */
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 22px 0;
+  background: var(--panel);
+  border-top: 1px solid var(--footer-border);
+  color: var(--text);
+  box-shadow: var(--footer-shadow);
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.footer-info p { margin: 0; }
+.footer-info p + p { margin-top: 2px; }
+.footer-brand {
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.site-footer a { color: var(--brand); }
+.site-footer a:hover { color: var(--accent); }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  font-size: 13px;
+}
+.footer-links a {
+  padding: 2px 12px;
+  border-left: 1px solid var(--line);
+}
+.footer-links a:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+/* =====================================================================
+   氛围特效层（与 OlivOS 主页 / 插件市场同一套）
+   ===================================================================== */
+
+.ambient-aurora {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    radial-gradient(ellipse 40% 30% at 20% 30%, rgba(34, 211, 255, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 25% at 80% 20%, rgba(167, 139, 250, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 60% 80%, rgba(255, 107, 214, 0.18) 0%, transparent 60%);
+  filter: blur(44px);
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+html.dark .ambient-aurora { opacity: 0.65; }
+
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient-particle {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.4) 40%, transparent 70%);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 20px rgba(155, 221, 250, 0.6);
+  animation: particleFloat linear infinite;
+  will-change: transform, opacity;
+}
+.ambient-particle.tint-blue {
+  background: radial-gradient(circle, #9bddfa 0%, rgba(155, 221, 250, 0.4) 40%, transparent 70%);
+}
+.ambient-particle.tint-cyan {
+  background: radial-gradient(circle, #22d3ff 0%, rgba(34, 211, 255, 0.4) 40%, transparent 70%);
+}
+.ambient-particle.tint-violet {
+  background: radial-gradient(circle, #a78bfa 0%, rgba(167, 139, 250, 0.4) 40%, transparent 70%);
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #00a0ea, #9bddfa, #22d3ff, #ffffff);
+  background-size: 200% 100%;
+  box-shadow: 0 0 12px rgba(155, 221, 250, 0.95), 0 0 24px rgba(0, 160, 234, 0.6), 0 0 40px rgba(34, 211, 255, 0.4);
+  transition: width 0.1s linear;
+  animation: barShift 3s linear infinite;
+}
+
+/* 光标光晕与光标点（桌面端 hover 设备） */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  margin-top: -320px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 35%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  will-change: transform;
+}
+html.dark .cursor-glow {
+  background: radial-gradient(circle, rgba(136, 192, 208, 0.16) 0%, rgba(136, 192, 208, 0.05) 35%, transparent 65%);
+}
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #22d3ff;
+  box-shadow: 0 0 12px rgba(34, 211, 255, 0.9), 0 0 24px rgba(34, 211, 255, 0.5);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  will-change: transform;
+}
+
+/* 自定义页面滚动条（参考 OlivOSPluginHub：原生滚动条隐藏，滚动或靠近右侧时显现） */
+.page-scrollbar-track {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 997;
+  width: 18px;
+  pointer-events: none;
+  user-select: none;
+}
+.page-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  transition: opacity 0.18s ease;
+}
+.page-scrollbar-thumb::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  width: 8px;
+  background: var(--page-scrollbar-thumb);
+  transition: background-color 0.18s ease, width 0.15s ease, right 0.15s ease;
+}
+html.is-scrolling .page-scrollbar-track,
+html.is-near .page-scrollbar-track,
+html.is-dragging .page-scrollbar-track { pointer-events: auto; }
+html.is-scrolling .page-scrollbar-thumb,
+html.is-near .page-scrollbar-thumb,
+html.is-dragging .page-scrollbar-thumb { opacity: 1; pointer-events: auto; }
+html.is-dragging { user-select: none; }
+html.is-dragging .page-scrollbar-thumb { cursor: grabbing; }
+html.is-dragging * { cursor: grabbing !important; }
+.page-scrollbar-thumb:hover::before,
+html.is-dragging .page-scrollbar-thumb::before {
+  width: 10px;
+  right: 3px;
+  background: var(--page-scrollbar-thumb-hover);
+}
+
+/* 点击涟漪与爆发粒子 */
+.btn .ripple,
+.hero-action .ripple,
+.try-card .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(0, 160, 234, 0.35);
+  transform: scale(0);
+  animation: rippleExpand 0.6s ease-out;
+  pointer-events: none;
+}
+.btn-primary .ripple { background: rgba(255, 255, 255, 0.5); }
+.burst-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22d3ff;
+  box-shadow: 0 0 8px #22d3ff;
+  pointer-events: none;
+  z-index: 1001;
+  animation: burstOut 0.75s ease-out forwards;
+}
+
+/* =====================================================================
+   动画关键帧
+   ===================================================================== */
+
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealUpSoft {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cardBorderSpin {
+  to { --angle: 360deg; }
+}
+@keyframes auroraDrift {
+  0% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+  100% { transform: translate3d(-2%, 4%, 0) scale(1.02); }
+}
+@keyframes particleFloat {
+  0% { transform: translateY(0) scale(0.4); }
+  100% { transform: translateY(-112vh) scale(1); }
+}
+@keyframes barShift {
+  to { background-position: 200% 0; }
+}
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rippleExpand {
+  to { transform: scale(4); opacity: 0; }
+}
+@keyframes burstOut {
+  to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* =====================================================================
+   滚动出场动画（由 src/hooks/useReveal.js 在元素进入视口时添加 .is-revealed）
+   ===================================================================== */
+
+.reveal-block { opacity: 0; }
+.reveal-block.is-revealed {
+  opacity: 1;
+  animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.quick-links-section .quick-link { opacity: 0; }
+.quick-links-section.is-revealed .quick-link {
+  opacity: 1;
+  animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.plugin-card.reveal { opacity: 0; }
+.plugin-card.reveal.is-revealed {
+  opacity: 1;
+  animation: revealUpSoft 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* =====================================================================
+   悬停透视变形（由 src/lib/tilt.js 驱动）
+   ===================================================================== */
+
+.tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-scale: 1.02;
+  --tilt-perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt.is-tilting {
+  transform: perspective(var(--tilt-perspective, 1000px)) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg)) scale(var(--tilt-scale, 1.02));
+  transition: transform 0.09s linear;
+}
+.plugin-card.tilt.is-tilting {
+  transform: perspective(var(--tilt-perspective, 1000px)) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg)) translateY(-4px) scale(var(--tilt-scale, 1.02));
+}
+.plugin-card.tilt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.plugin-card.tilt.is-tilting::before { opacity: 1; }
+.plugin-card.tilt > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================================================
+   响应式
+   ===================================================================== */
+
+@media (max-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+    padding: 6px 14px 10px;
+    background: var(--header-bg);
+    background-image: var(--bg-image);
+    background-size: var(--bg-size);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--header-border);
+    box-shadow: var(--header-scrolled-shadow);
+  }
+  .site-nav.is-open { display: flex; }
+  .site-nav a {
+    padding: 11px 12px;
+    border-left: 0;
+    border-bottom: 1px solid var(--header-divider);
+    font-size: 14px;
+    text-align: left;
+  }
+  .site-nav a:last-child { border-bottom: 0; }
+  .site-nav a::after { display: none; }
+}
+
+@media (max-width: 560px) {
+  :root { --header-h: 57px; --container-pad: 14px; }
+  .site-header .header-inner { min-height: 56px; gap: 8px; }
+  .brand { gap: 8px; font-size: 15px; }
+  .brand-logo { width: 30px; height: 30px; }
+  .header-end { gap: 6px; flex-wrap: nowrap; }
+  .theme-toggle,
+  .menu-toggle { width: 32px; height: 32px; }
+
+  .section { margin-top: 24px; }
+  .section-head { flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .section-head h2 { font-size: 20px; }
+
+  .quick-links { gap: 8px; }
+  .quick-link { flex: 1 1 calc(50% - 8px); min-width: 0; padding: 10px 12px; font-size: 14px; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --muted-on-bg: #ffffff; --line: #b8c2d6; }
+  html.dark { --muted-on-bg: #eceff4; --line: #8a94a6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ambient-particles,
+  .ambient-aurora,
+  .progress-bar,
+  .cursor-glow,
+  .cursor-dot {
+    display: none !important;
+  }
+}

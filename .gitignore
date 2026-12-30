@@ -1,1 +1,31 @@
+# 依赖与构建产物（不提交）
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# 本地私有配置 / 环境变量（可能包含密钥或个人路径）
+*.local
+.env
+.env.*
+!.env.example
+
+# 日志与测试 / 覆盖率产物
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+test-results/
+
+# 编辑器 / 操作系统文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# 仓库内临时文件与分析报告
 .zcode/
