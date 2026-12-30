@@ -139,7 +139,7 @@ OlivaDiceIndex/
 
 ### 平板 / 触屏性能优化
 
-- 在 `@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px)` 下：噪点叠层由 `mix-blend-mode` 改为普通叠层，关闭页头 / 移动菜单的 `backdrop-filter`，关闭环境极光、核心能力背景及场景发光的大半径 `filter` 模糊（柔和渐变本身保留），停止核心能力背景与六边形 / 轨道的常驻动画并减少粒子层数量（16 → 6、22 → 8）；原有配色、构图、滚动视差与明暗主题保持不变。
+- 在 `@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 1024px)` 下：噪点叠层由 `mix-blend-mode` 改为普通叠层，关闭页头 / 移动菜单的 `backdrop-filter`，关闭环境极光、核心能力背景及场景发光的大半径 `filter` 模糊（柔和渐变本身保留），停止极光 / 光束 / 光晕 / 星芒的常驻动画（保留六边形与轨道环旋转）并减少粒子层数量（16 → 6、22 → 8）；原有配色、构图、左右移动与明暗主题保持不变。
 - 全局把 `body` 的固定点阵背景移到固定的 `body::before` 合成层（替代 `background-attachment: fixed`）；指令面板扫描线改为 `transform` 动画；核心能力背景固定在视口中并通过 `clip-path` 遮罩裁切到区块可视范围，不再随滚动产生 sticky / 视差位移与相应样式重算；聊天演示改用 `ResizeObserver` 同步高度（不再逐帧读取 `scrollHeight`），并在卡片滚出视口时暂停打字循环；首屏尺寸轮询缩短为 2.5 秒（仍由 `ResizeObserver` / 字体就绪 / `load` 事件兜底）。
 
 ### 交互动效模块索引
